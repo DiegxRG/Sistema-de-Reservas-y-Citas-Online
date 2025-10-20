@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\BookingController;
+
 use Illuminate\Support\Facades\Route;
+use App\Models\Service;
+
 
 // --- Importa los controladores de Admin ---
 use App\Http\Controllers\Admin\ServiceController;
@@ -23,13 +27,26 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+    // Obtenemos solo los servicios que el admin creó
+    $services = Service::all();
 
+    // Se los pasamos a la vista 'dashboard'
+    return view('dashboard', compact('services'));
+
+})->middleware(['auth', 'verified'])->name('dashboard');
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+// Ruta para guardar la reserva
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+    // --- ¡AÑADE ESTAS DOS LÍNEAS! ---
+    Route::get('/mis-citas', [BookingController::class, 'index'])
+         ->name('bookings.index');
+
+    Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])
+         ->name('bookings.destroy');
+    // --- FIN DE LÍNEAS NUEVAS ---
 });
 
 
@@ -61,6 +78,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     
     // Rutas para gestionar horarios (CRUD)
     Route::resource('availabilities', AvailabilityController::class);
+
+    // --- RUTAS PARA GESTIONAR CITAS (NUEVO) ---
+    
+    // 1. Ruta para MOSTRAR la página "Mis Citas"
+    Route::get('/mis-citas', [BookingController::class, 'index'])
+         ->name('bookings.index');
+         
+    // 2. Ruta para CANCELAR (Borrar) una cita
+    Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])
+         ->name('bookings.destroy');
 });
 // ------------------------------------------
 
