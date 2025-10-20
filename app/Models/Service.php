@@ -17,6 +17,11 @@ class Service extends Model
         return $this->hasMany(Booking::class);
     }
 
+    public function availabilities()
+{
+    return $this->hasMany(Availability::class);
+}
+
     /**
      * The attributes that are mass assignable.
      *
