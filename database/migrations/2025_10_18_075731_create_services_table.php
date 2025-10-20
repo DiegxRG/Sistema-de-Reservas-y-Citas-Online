@@ -11,13 +11,17 @@ return new class extends Migration
      *
      * @return void
      */
-    public function up()
-    {
-        Schema::create('services', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+    public function up(): void
+{
+    Schema::create('services', function (Blueprint $table) {
+        $table->id();
+        $table->string('name'); // <-- ESTA ES LA LÍNEA QUE FALTA EN TU BD
+        $table->text('description')->nullable();
+        $table->integer('duration'); 
+        $table->decimal('price', 8, 2)->nullable();
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

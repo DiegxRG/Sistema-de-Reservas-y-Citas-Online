@@ -9,6 +9,24 @@ class Availability extends Model
 {
     use HasFactory;
 
+
+    /**
+ * Define un "accesor" para obtener el nombre del día.
+ * Esto crea una propiedad virtual: $availability->day_name
+ */
+public function getDayNameAttribute()
+{
+    $days = [
+        1 => 'Lunes',
+        2 => 'Martes',
+        3 => 'Miércoles',
+        4 => 'Jueves',
+        5 => 'Viernes',
+        6 => 'Sábado',
+        7 => 'Domingo'
+    ];
+    return $days[$this->day_of_week] ?? 'Día no válido';
+}
     /**
      * The attributes that are mass assignable.
      *
