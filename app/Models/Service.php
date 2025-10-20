@@ -5,9 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-// Necesitas importar el modelo Booking para que PHP lo reconozca
-use App\Models\Booking;
-
 class Service extends Model
 {
     use HasFactory;
@@ -17,7 +14,18 @@ class Service extends Model
      */
     public function bookings()
     {
-        // Esto asume que la tabla 'bookings' tiene una columna 'service_id'.
         return $this->hasMany(Booking::class);
     }
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'description',
+        'duration',
+        'price',
+    ];
 }
